@@ -163,7 +163,7 @@ class HydratorImpl implements Hydrator {
      * Deep inflate an embedded entity.
      */
     private void deepInflateEmbedded(Object embeddable, EmbeddableValuedModelPart part, Hydration hydration) {
-        if (guard(embeddable, part, hydration)) {
+        if (guardAndVisit(embeddable, part, hydration)) {
             return;
         }
 
@@ -178,7 +178,7 @@ class HydratorImpl implements Hydrator {
      * Deep inflate a map including its keys and values.
      */
     private void deepInflateMap(Map<?, ?> map, PluralAttributeMapping part, Hydration hydration) {
-        if (guard(map, part, hydration)) {
+        if (guardAndVisit(map, part, hydration)) {
             return;
         }
         Hibernate.initialize(map);
@@ -195,7 +195,7 @@ class HydratorImpl implements Hydrator {
      * Deep inflate a collection including its elements.
      */
     private void deepInflateCollection(Collection<?> collection, PluralAttributeMapping part, Hydration hydration) {
-        if (guard(collection, part, hydration)) {
+        if (guardAndVisit(collection, part, hydration)) {
             return;
         }
         Hibernate.initialize(collection);
@@ -282,7 +282,7 @@ class HydratorImpl implements Hydrator {
      *            The state of the hydration.
      * @return {@code true} if the value is {@code null}, excluded or has already been visited.
      */
-    private boolean guard(Object value, ModelPart part, Hydration hydration) {
+    private boolean guardAndVisit(Object value, ModelPart part, Hydration hydration) {
         // Check the excludes first: An excluded value must not be marked as visited,
         // because it may be reachable via another path that is not excluded.
         return guard(value, part) || !hydration.visit(value);
