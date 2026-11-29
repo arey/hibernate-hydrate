@@ -27,7 +27,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.m2/repository
-          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
-          restore-keys: ${{ runner.os }}-m2
+          # One cache per profile: Each profile needs the artifacts of another Hibernate version.
+          key: ${{ runner.os }}-m2-${{ matrix.mapper }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-${{ matrix.mapper }}-
+            ${{ runner.os }}-m2-
       - name: Build with Maven
         run: mvn --batch-mode --update-snapshots verify -P ${{ matrix.mapper }}
