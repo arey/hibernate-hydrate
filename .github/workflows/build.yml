@@ -28,12 +28,12 @@ jobs:
         with:
           path: ~/.m2/repository
           # One cache per profile: Each profile needs the artifacts of another Hibernate version
-          # (and of the default version, to test the classes compiled against it).
-          key: ${{ runner.os }}-maven-${{ matrix.mapper }}-${{ hashFiles('**/pom.xml') }}
+          # (and the compile scope artifacts of the default version, to compile the main classes against it).
+          # The workflow is part of the key, because it determines which artifacts are needed.
+          key: ${{ runner.os }}-m2-${{ matrix.mapper }}-${{ hashFiles('**/pom.xml', '.github/workflows/build.yml') }}
           restore-keys: |
-            ${{ runner.os }}-maven-${{ matrix.mapper }}-
-            ${{ runner.os }}-maven-
             ${{ runner.os }}-m2-${{ matrix.mapper }}-
+            ${{ runner.os }}-m2-
       - name: Build with Maven
         if: matrix.mapper == 'last'
         run: mvn --batch-mode --update-snapshots verify
@@ -41,11 +41,12 @@ jobs:
       # Run the classes compiled against it on the older versions, as users of the jar do.
       - name: Compile against the default Hibernate version
         if: matrix.mapper != 'last'
-        run: mvn --batch-mode --update-snapshots test-compile
-      - name: Test with profile ${{ matrix.mapper }} without recompiling
+        run: mvn --batch-mode --update-snapshots compile
+      - name: Test with profile ${{ matrix.mapper }} without recompiling main
         if: matrix.mapper != 'last'
-        # Invoking the goal of surefire alone compiles nothing, only the classpath changes.
-        run: mvn --batch-mode surefire:test -P ${{ matrix.mapper }}
+        # -Dmaven.main.skip=true keeps target/classes compiled against the default version,
+        # while the tests get compiled and run against the profile.
+        run: mvn --batch-mode test -Dmaven.main.skip=true -P ${{ matrix.mapper }}
       - name: Compile with profile ${{ matrix.mapper }}
         if: matrix.mapper != 'last'
         # Finds APIs missing in the older version, also in code that no test runs.
