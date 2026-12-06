@@ -1,7 +1,7 @@
 # Hibernate Hydrate #
 
 [![Build Status](https://github.com/arey/hibernate-hydrate/actions/workflows/build.yml/badge.svg)](https://github.com/arey/hibernate-hydrate/actions/workflows/build.yml)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.javaetmoi.core/javaetmoi-hibernate7-hydrate/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.javaetmoi.core/javaetmoi-hibernate7-hydrate)
+[![Maven Central](https://img.shields.io/maven-central/v/com.javaetmoi.core/javaetmoi-hibernate7-hydrate?label=Maven%20Central)](https://central.sonatype.com/artifact/com.javaetmoi.core/javaetmoi-hibernate7-hydrate)
 
 The primary goal of the [Hibernate Hydrate](https://github.com/arey/hibernate-hydrate) project is to populate a graph of persistent entities and thus avoid the famous [LazyInitializationException](http://docs.jboss.org/hibernate/orm/3.6/javadocs/org/hibernate/LazyInitializationException.html).
 
@@ -79,7 +79,7 @@ Please note that we are not able to support Hibernate versions 6.0 up to 6.1.5 d
 
 Hibernate Hydrate artefacts are available from [Maven Central](https://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-hibernate7-hydrate/)
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.javaetmoi.core/javaetmoi-hibernate7-hydrate/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.javaetmoi.core/javaetmoi-hibernate7-hydrate)
+[![Maven Central](https://img.shields.io/maven-central/v/com.javaetmoi.core/javaetmoi-hibernate7-hydrate?label=Maven%20Central)](https://central.sonatype.com/artifact/com.javaetmoi.core/javaetmoi-hibernate7-hydrate)
 
 ### Usage ###
 
