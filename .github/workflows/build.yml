@@ -34,3 +34,34 @@ jobs:
             ${{ runner.os }}-m2-
       - name: Build with Maven
         run: mvn --batch-mode --update-snapshots verify -P ${{ matrix.mapper }}
+
+  compatibility:
+    # The released jar is compiled against the default Hibernate version only.
+    # Run the classes compiled against it on the older versions, as users of the jar do.
+    name: Hibernate ${{ matrix.mapper }} Compatibility
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mapper: [ hibernate-7.0, hibernate-7.1, hibernate-7.2, hibernate-7.3 ]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Cache Maven packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          # Needs the artifacts of the default and of the older Hibernate version.
+          key: ${{ runner.os }}-m2-compatibility-${{ matrix.mapper }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-compatibility-${{ matrix.mapper }}-
+            ${{ runner.os }}-m2-${{ matrix.mapper }}-
+            ${{ runner.os }}-m2-
+      - name: Compile against the default Hibernate version
+        run: mvn --batch-mode --update-snapshots test-compile
+      - name: Test with profile ${{ matrix.mapper }} without recompiling
+        # Invoking the goal of surefire alone runs no compilation, only the classpath changes.
+        run: mvn --batch-mode surefire:test -P ${{ matrix.mapper }}
