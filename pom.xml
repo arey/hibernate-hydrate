@@ -330,10 +330,6 @@
     </profile>
 
     <profile>
-      <id>last</id>
-    </profile>
-
-    <profile>
       <id>hibernate-7.3</id>
       <properties>
         <version.hibernate>7.3.13.Final</version.hibernate>
